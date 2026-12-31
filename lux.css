@@ -21,3 +21,4 @@ h1 em,h2 em{color:var(--lux)}
 .dreamy video{filter:brightness(1.1) saturate(.85) blur(1px)}.retro video{filter:sepia(.55) contrast(1.05)}
 .mood-swatch video{width:100%;height:100%;object-fit:cover;display:block}.mood-swatch{overflow:hidden}.library-item{cursor:pointer}
 #lang{background:#15131d;color:#fff;border:1px solid #d9b56c55;border-radius:99px;padding:6px 10px;font:inherit}[hidden]{display:none!important}
+.style-options{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.film-preview{background:repeating-linear-gradient(90deg,#d9b56c 0 6px,#15131d 6px 14px)}
