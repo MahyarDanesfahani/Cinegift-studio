@@ -28,3 +28,13 @@ h1 em,h2 em{color:var(--lux)}
 .sig{display:block;width:min(60%,240px);aspect-ratio:255/100;margin:6px auto;fill:none;stroke:var(--c,#f3dca0);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .viewer-content.show .sig path{stroke-dasharray:1;animation:sign 1.8s 1s both}
 @keyframes sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* type system: head = titles, Vazirmatn = UI, quote = card message */
+:root{--head:'Markazi Text',serif;--ui:'Vazirmatn',sans-serif}
+:root:lang(ar){--head:'Amiri',serif}
+:root:lang(en),:root:lang(tr){--head:'Cormorant Garamond','Markazi Text',serif}
+body,button,input,textarea,select,small,.eyebrow,.field-label,nav a{font-family:var(--ui)!important}
+h1,h2,h3,h1 em,h2 em,.quote-section p,.quote-section em,.preview-kicker,.poster b,#heroName{font-family:var(--head)!important;font-style:normal;font-weight:600;letter-spacing:0!important}
+h1{line-height:1.25!important}h2{line-height:1.35!important}
+#previewMessage,#viewerWords{font-family:var(--head)!important;line-height:1.7}
+#viewerWords{font-size:clamp(22px,4.5vmin,34px)}
+:root:lang(fa) *:not(#previewName,#viewerName),:root:lang(ar) *:not(#previewName,#viewerName){letter-spacing:0!important}

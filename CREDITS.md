@@ -9,3 +9,4 @@ QR codes: qrcode-generator by Kazuhiko Arase, MIT License.
 Fonts Great Vibes, Lalezar, Gulzar, Amiri (via Fontsource): SIL Open Font License 1.1.
 Videos: Mixkit Stock Video Free License, https://mixkit.co/license/ (clips 51644, 5109, 18308).
 Extra Mixkit clips and thumbnails: 5891, 33969, 36992, 15822, 42716, 12134, 12132, 32616.
+Fonts Vazirmatn, Markazi Text, Cormorant Garamond (Fontsource): SIL OFL 1.1.
