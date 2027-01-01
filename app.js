@@ -12,11 +12,21 @@ film('courage','شجاعت و قدرت',47948,0,'#d8c4ff',2,'شجاعت|قوی|�
 film('moon','شب مهتابی',0,0,'#ffd98a',5.75,'ماه|شب|رویا|عید|moon|night|قمر|ليل|حلم|ay ışığı|gece|rüya')];
 const EN={'love': 'Love~حب~Aşk', 'birthday': 'Birthday & joy~عيد ميلاد وفرح~Doğum günü', 'missing': 'Missing you~اشتياق وذكريات~Özlem', 'hope': 'Hope~أمل وبداية جديدة~Umut', 'thanks': 'Gratitude~امتنان~Teşekkür', 'calm': 'Calm~هدوء~Huzur', 'courage': 'Courage~شجاعة وقوة~Cesaret', 'moon': 'Moonlit night~ليلة مقمرة~Mehtaplı gece'};
 const title=f=>{const i=['en','ar','tr'].indexOf(I18N.lang);return i<0?f.title:EN[f.id].split('~')[i]};
+for(const [id,clip,font,c,fa,names,tags] of [
+['friendship',5891,2,'#ffc98b','رفاقت','Friendship~صداقة~Dostluk','رفیق|دوست صمیمی|رفاقت|friend|صديق|dost|arkadaş'],
+['oldtimes',33969,3,'#f0c9a0','رفاقت قدیمی','Old times~أيام زمان~Eski günler','سالها|قدیمی|years|زمان|yıllar'],
+['freedom',36992,2,'#ffb36b','رهایی و هیجان','Freedom~حرية وانطلاق~Özgürlük','آزاد|هیجان|سفر|free|adventure|حرية|özgür|macera'],
+['support',15822,0,'#cfe6ff','کنارتم','I am with you~أنا معك~Yanındayım','کنارتم|پشتتم|همراهتم|with you|معك|yanında'],
+['gathering',42716,1,'#ffd9a0','دورهمی و جشن','Celebration~احتفال~Kutlama','دورهمی|مهمونی|party|cheers|حفلة|parti'],
+['home',12134,1,'#ffc2a8','خانواده و خانه','Home & family~البيت والعائلة~Ev ve aile','خانواده|خونه|خواهر|برادر|family|home|عائلة|aile'],
+['sorry',12132,3,'#d6c8ff','دلجویی','Sorry~اعتذار~Özür','ببخش|متاسفم|شرمنده|sorry|forgive|آسف|سامحني|özür|affet'],
+['journey',32616,0,'#d9e8a8','هم‌قدم','Side by side~خطوة بخطوة~Yan yana','هم‌قدم|همسفر|مسیر|together|journey|طريق|birlikte|yol']]){FILMS.push(film(id,fa,clip,font,c,2.5,tags));EN[id]=names}
+const thumb=u=>u?u.replace(/-720\.mp4$/,'-thumb-360-0.jpg'):'';
 const FONTS=[['رقعه','Ruqaa,Marcellus'],['خوشنویسی','"Great Vibes",Gulzar'],['جشن','Lalezar'],['کلاسیک','Amiri']];
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>{try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return typeof o.name==='string'?o:null}catch{return null}};
 const BG={gold:'radial-gradient(circle at 50% 35%,#8a6a35,#2b1e14 45%,#0b0809 80%)',dream:'radial-gradient(circle at 50% 35%,#b18da9,#5d526f 42%,#151b2a 80%)',retro:'radial-gradient(circle at 50% 35%,#a87b4d,#614a3d 42%,#171a1a 80%)'};
-function scene(box,v,style,list){v.hidden=!!BG[style];box.style.background=BG[style]||'#000';if(v.hidden)v.pause();else load(v,list)}
+function scene(box,v,style,list){const photo=style==='photo',bg=photo?`linear-gradient(#0005,#0008),url(${thumb(list[1])}) center/cover,${BG.gold}`:BG[style];v.hidden=!!bg;box.style.background=bg||'#000';if(v.hidden)v.pause();else load(v,list)}
 const norm=s=>s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ');
 const byId=id=>FILMS.find(f=>f.id===id)||FILMS[0],fontOf=i=>(FONTS[i]||FONTS[0])[1]+',serif';
 function load(v,list){if(v.dataset.src===list[0])return;v.dataset.src=list[0];let i=0;v.onerror=()=>{if(++i<list.length)v.src=list[i]};v.src=list[0]}
@@ -68,7 +78,7 @@ for(const f of FILMS){const b=document.createElement('button');b.type='button';b
 $('giftForm').oninput=e=>{$('matchResults').hidden=true;$('matchPlaceholder').hidden=false;
  if(e.target.id==='feelingText'&&!manual){const t=norm(e.target.value),top=FILMS.map(f=>[f.tags.filter(w=>t.includes(norm(w))).length,f]).sort((a,b)=>b[0]-a[0])[0];if(top[0]&&top[1]!==current)return choose(top[1])}preview()};
 $('giftForm').onsubmit=create;
-$('libraryToggle').onclick=()=>{const g=$('libraryGrid');if(!g.children.length)for(const f of FILMS){const d=document.createElement('button');d.type='button';d.className='library-item';d.innerHTML=`<div class="mood-swatch"><video muted loop playsinline preload="metadata"></video></div><b>${title(f)}</b>`;const v=d.querySelector('video');load(v,f.src.map(u=>u+'#t=2'));d.onpointerenter=()=>v.play().catch(()=>{});d.onpointerleave=()=>v.pause();d.onclick=()=>{manual=true;choose(f);$('libraryDialog').close();$('create').scrollIntoView()};g.append(d)}$('libraryDialog').showModal()};
+$('libraryToggle').onclick=()=>{const g=$('libraryGrid');if(!g.children.length)for(const f of FILMS){const d=document.createElement('button');d.type='button';d.className='library-item';d.innerHTML=`<div class="mood-swatch"><video muted loop playsinline preload="metadata"></video></div><b>${title(f)}</b>`;const v=d.querySelector('video');v.poster=thumb(f.src[1]);v.preload=f.src[1]?'none':'metadata';load(v,f.src);d.onpointerenter=()=>v.play().catch(()=>{});d.onpointerleave=()=>v.pause();d.onclick=()=>{manual=true;choose(f);$('libraryDialog').close();$('create').scrollIntoView()};g.append(d)}$('libraryDialog').showModal()};
 $('libraryClose').onclick=()=>$('libraryDialog').close();
 $('openBtn').onclick=$('replayBtn').onclick=play;$('viewerClose').onclick=close;
 $('shareBtn').onclick=()=>navigator.share?navigator.share({url:link()}).catch(()=>{}):navigator.clipboard.writeText(link()).then(()=>toast(I18N.t('copied')));
