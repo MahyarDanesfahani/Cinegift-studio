@@ -24,3 +24,7 @@ h1 em,h2 em{color:var(--lux)}
 .style-options{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.film-preview{background:repeating-linear-gradient(90deg,#d9b56c 0 6px,#15131d 6px 14px)}
 #moodChips{display:flex;flex-wrap:wrap;gap:8px}
 #libraryGrid{max-height:65vh;overflow:auto}
+#sigPad{display:block;width:100%;aspect-ratio:255/100;touch-action:none;cursor:crosshair;background:#15131d;border:1px dashed #d9b56c88;border-radius:12px;margin:6px 0}
+.sig{display:block;width:min(60%,240px);aspect-ratio:255/100;margin:6px auto;fill:none;stroke:var(--c,#f3dca0);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.viewer-content.show .sig path{stroke-dasharray:1;animation:sign 1.8s 1s both}
+@keyframes sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
